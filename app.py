@@ -20,7 +20,7 @@ def set_background(image_file):
     """
     st.markdown(css, unsafe_allow_html=True)
 
-set_background("background.jpg")
+set_background("background1.webp")
 
 # Model & Baseline
 X_train = np.array([[5,10],[10,20],[15,5],[20,25],[25,15]])
