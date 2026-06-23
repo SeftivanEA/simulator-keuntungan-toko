@@ -16,10 +16,8 @@ def run_simulation(new_iklan, new_diskon):
     delta_y = prediction - baseline_pred
     return prediction, delta_y
 
-# =====================
 # UI
-# =====================
-st.title("🚀 Simulator Kebijakan Keuntungan Toko")
+st.title("Simulator Kebijakan Keuntungan Toko")
 st.write("Gunakan slider untuk menguji skenario 'What-If'.")
 
 # Sidebar
@@ -34,22 +32,20 @@ col1, col2 = st.columns(2)
 col1.metric("Prediksi Keuntungan", f"Rp {hasil_pred:.2f} Jt", f"{delta:.2f} Jt")
 col2.write(f"Perubahan sebesar **{delta:.2f} Juta** dibanding baseline.")
 
-# =====================
 # LAYOUT: Gambar | Chart | Gambar
-# =====================
 col_kiri, col_chart, col_kanan = st.columns([1, 2, 1])
 
 # Gambar Kiri: Iklan
 with col_kiri:
     st.write("**Anggaran Iklan**")
     if iklan_slider > diskon_slider:
-        st.image("iklan_dominan.webp", caption="Iklan Dominan 💪", use_container_width=True)
+        st.image("iklan_dominan.webp", caption="Iklan Dominan", use_container_width=True)
     elif iklan_slider > 10:
-        st.image("iklan_naik.webp", caption="Iklan Naik ↑", use_container_width=True)
+        st.image("iklan_naik.webp", caption="Iklan Naik", use_container_width=True)
     elif iklan_slider < 10:
-        st.image("iklan_turun.webp", caption="Iklan Turun ↓", use_container_width=True)
+        st.image("iklan_turun.webp", caption="Iklan Turun", use_container_width=True)
     else:
-        st.image("seimbang.webp", caption="Iklan Seimbang ⚖️", use_container_width=True)
+        st.image("seimbang.webp", caption="Iklan Seimbang", use_container_width=True)
 
 # Chart Tengah
 with col_chart:
@@ -63,10 +59,10 @@ with col_chart:
 with col_kanan:
     st.write("**Besaran Diskon**")
     if diskon_slider > iklan_slider:
-        st.image("diskon_dominan.webp", caption="Diskon Dominan 💪", use_container_width=True)
+        st.image("diskon_dominan.webp", caption="Diskon Dominan", use_container_width=True)
     elif diskon_slider > 10:
-        st.image("diskon_naik.webp", caption="Diskon Naik ↑", use_container_width=True)
+        st.image("diskon_naik.webp", caption="Diskon Naik", use_container_width=True)
     elif diskon_slider < 10:
-        st.image("diskon_turun.webp", caption="Diskon Turun ↓", use_container_width=True)
+        st.image("diskon_turun.webp", caption="Diskon Turun", use_container_width=True)
     else:
-        st.image("seimbang.webp", caption="Diskon Seimbang ⚖️", use_container_width=True)
+        st.image("seimbang.webp", caption="Diskon Seimbang", use_container_width=True)
